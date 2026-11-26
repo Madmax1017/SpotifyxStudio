@@ -4,16 +4,17 @@
     <link rel="stylesheet" href="https://unpkg.com/sheryjs/dist/Shery.css" />
     <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studio</title>
 </head>
 <body>
 <div id="main">
     <div id="back">
-        <img src="images/billie_1.jpg" alt="Billie Eilish Aesthetic 1" />
-        <img src="images/billie7.jpg" alt="Billie Eilish Aesthetic 2" />
-        <img src="images/billie8.jpg" alt="Billie Eilish Aesthetic 3" />
-        <img src="images/billie9.jpg" alt="Billie Eilish Aesthetic 4" />
-        <img src="images/billie5.jpg" alt="Billie Eilish Aesthetic 5" />
+        <img src="images/billie.jpg" alt="Billie Eilish" />
+        <img src="images/lana.jpg" alt="Lana Del Rey" />
+        <img src="images/weeknd.jpg" alt="The Weeknd" />
+        <img src="images/dua.jpg" alt="Dua Lipa" />
+        <img src="images/arctic.jpg" alt="Arctic Monkeys" />
     </div>
     <div id="top">
         <div id="workingarea">
@@ -29,28 +30,29 @@
                     <a href="#"><span>Premium</span></a>
                 </div>
             </div>
+
             <div id="hero">
                 <div id="heroleft">
                     <div class="elem">
                         <h1>No Time To Die</h1>
-                        <h1>CHIHIRO</h1>
-                        <h1>dont smile</h1>
-                        <h1>BURY A FRIEND</h1>
-                        <h1>Happier Than</h1>
+                        <h1>Video Games</h1>
+                        <h1>Starboy</h1>
+                        <h1>Levitating</h1>
+                        <h1>R U Mine?</h1>
                     </div>
                     <div class="elem">
                         <h1>007 theme.</h1>
-                        <h1>ocean waves.</h1>
-                        <h1>at me.</h1>
-                        <h1>sleepwalk.</h1>
-                        <h1>Ever Before.</h1>
+                        <h1>sad girl.</h1>
+                        <h1>neon drive.</h1>
+                        <h1>disco pop.</h1>
+                        <h1>garage rock.</h1>
                     </div>
                     <div class="elem">
                         <h1>orchestral.</h1>
-                        <h1>deep blue.</h1>
-                        <h1>colors.</h1>
-                        <h1>alone.</h1>
-                        <h1>heaven.</h1>
+                        <h1>cinematic.</h1>
+                        <h1>synthwave.</h1>
+                        <h1>dancefloor.</h1>
+                        <h1>midnight.</h1>
                     </div>
                     <button>
                         Listen Now
@@ -59,20 +61,22 @@
                         </svg>
                     </button>
                 </div>
+
                 <div id="heroright">
                     <p>NOW PLAYING</p>
 
                     <!-- Dynamic Image Stack Container -->
                     <div class="imagediv">
                         <img src="images/cover1.jpg" class="album-card active" alt="No Time To Die" />
-                        <img src="images/cover2.jpg" class="album-card" alt="HIT ME HARD AND SOFT Era" />
-                        <img src="images/cover3.jpg" class="album-card" alt="dont smile at me Era" />
-                        <img src="images/cover4.jpg" class="album-card" alt="WHEN WE ALL FALL ASLEEP Era" />
-                        <img src="images/cover5.jpg" class="album-card" alt="Happier Than Ever" />
+                        <img src="images/cover2.jpg" class="album-card" alt="Video Games" />
+                        <img src="images/cover3.jpg" class="album-card" alt="Starboy" />
+                        <img src="images/cover4.jpg" class="album-card" alt="Levitating" />
+                        <img src="images/cover5.jpg" class="album-card" alt="R U Mine?" />
                     </div>
+
                     <!-- Track & Artist Typography -->
                     <div class="player-meta">
-                        <h3 class="track-title">LUNCH</h3>
+                        <h3 class="track-title">No Time To Die</h3>
                         <p class="artist-name">Billie Eilish</p>
                     </div>
 
@@ -82,7 +86,7 @@
                         <div class="progress-bar-container">
                             <div class="progress-bar-fill"></div>
                         </div>
-                        <span class="time-stamp" id="total-time">3:02</span>
+                        <span class="time-stamp" id="total-time">4:03</span>
                     </div>
 
                     <!-- Music Control Layout -->
@@ -91,7 +95,6 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
                         </button>
 
-                        <!-- Click targets mapped for JavaScript control -->
                         <button class="control-btn" id="prev-track" aria-label="Previous Track">
                             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                         </button>
@@ -111,30 +114,22 @@
                 </div>
             </div>
             <!-- Hero Section Ends Above This Line -->
-        </div>
+        </div> <!-- #workingarea ends -->
 
-        <!-- Sleek Bottom Center Collaboration Text --><!-- Sleek Bottom Center Collaboration Logo -->
+        <!-- Bottom Center Collaboration Logo -->
         <div id="footer-collab">
             <span class="collab-tag">In Collaboration With</span>
             <img src="images/billie_signature.png" alt="Billie Eilish Signature Logo" class="collab-logo" />
         </div>
 
-    </div> <!-- #workingarea ends -->
-</div> <!-- #top ends -->
+    </div> <!-- #top ends -->
 </div> <!-- #main ends -->
 
-        </div>
-    </div>
-</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js"></script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/gh/automat/controlkit.js@master/bin/controlKit.min.js"></script>
-
 <script type="text/javascript" src="https://unpkg.com/sheryjs/dist/Shery.js"></script>
-
 <script src="script.js"></script>
 </body>
 </html>
