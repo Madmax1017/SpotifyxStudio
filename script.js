@@ -39,154 +39,121 @@ Shery.imageEffect("#back", {
     }
 });
 
-
-
-// 1. Core Element Selectors
-var elems = document.querySelectorAll(".elem");
-const cards = document.querySelectorAll('.album-card');
-
-// 2. Track Data Array (Matches your 5 text slides perfectly)
-// Updated to perfectly align with your exact slide order and official track listings
-const trackData = [
-    {
-        title: "No Time To Die",
-        artist: "Billie Eilish",
-        duration: "4:02",
-        time: "1:15",
-        progress: "31%"
-    },
-    {
-        title: "CHIHIRO",
-        artist: "Billie Eilish",
-        duration: "5:03",
-        time: "2:42",
-        progress: "53%"
-    },
-    {
-        title: "dont smile at me",
-        artist: "Billie Eilish",
-        duration: "3:15",
-        time: "0:58",
-        progress: "29%"
-    },
-    {
-        title: "BURY A FRIEND",
-        artist: "Billie Eilish",
-        duration: "3:13",
-        time: "2:04",
-        progress: "66%"
-    },
-    {
-        title: "Happier Than Ever",
-        artist: "Billie Eilish",
-        duration: "4:58",
-        time: "3:41",
-        progress: "74%"
-    }
+// ===== UI (everything below is new) =====
+const tracks = [
+    { title: "Starboy",            artist: "The Weeknd",    length: 230, accent: "#ff4d5e" },
+    { title: "Brooklyn Baby",      artist: "Lana Del Rey",  length: 351, accent: "#f0b98d" },
+    { title: "back to friends",    artist: "sombr",         length: 199, accent: "#8db8ff" },
+    { title: "Houdini",            artist: "Dua Lipa",      length: 185, accent: "#ff72bd" },
+    { title: "BIRDS OF A FEATHER", artist: "Billie Eilish", length: 210, accent: "#8fe3c0" }
 ];
 
-// 3. State Tracking Variables
-var masterIndex = 0; // One unified index to rule both the text and the player image
-var totalSlides = 5; // Total number of slides/images
-var animating = false;
+const $ = s => document.querySelector(s);
+const elems = document.querySelectorAll(".elem");
+const cards = document.querySelectorAll(".album-card");
+const back = $("#back");
+const player = $("#heroright");
+const fill = $(".progress-bar-fill");
+const metaEls = [".track-title", ".artist-name"];
 
-// Initialize the music player visual depths on boot load
-gsap.set(cards, { opacity: 0, scale: 0.95, y: 10, rotation: -2 });
-gsap.set(cards[0], { opacity: 1, scale: 1, y: 0, rotation: 0 });
+let index = 0, locked = false, playing = false, seconds = 0;
 
-// ==========================================
-// UNIFIED MASTER CLICK CLICK LISTENER
-// ==========================================
-document.querySelector("#main").addEventListener("click", () => {
-    if (animating) return; // Prevent spam clicks from breaking timelines
-    animating = true;
+const format = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-    // --- PART A: TEXT ANIMATION (LEFT SIDE) ---
-    elems.forEach(elem => {
-        var h1s = elem.querySelectorAll("h1");
-        var currentH1 = h1s[masterIndex];
+function drawTime() {
+    $("#current-time").textContent = format(seconds);
+    fill.style.width = (seconds / tracks[index].length) * 100 + "%";
+}
 
-        // Slide out the active heading text upward
-        gsap.to(currentH1, {
-            top: '-=100%',
-            ease: "expo.inOut",
-            duration: 1,
-            onComplete: function () {
-                gsap.set(currentH1, { top: '100%' });
-                animating = false; // Release the global animation lock
-            }
-        });
+function setPlaying(state) {
+    playing = state;
+    player.classList.toggle("playing", state);
+    $("#play-icon").setAttribute("d", state ? "M7 5h4v14H7zm6 0h4v14h-4z" : "M8 5v14l11-7z");
+    $("#play-trigger").setAttribute("aria-label", state ? "Pause" : "Play");
+    $("#listen span").textContent = state ? "Pause" : "Listen Now";
+}
 
-        // Determine next text index handle inside the loop scope safely
-        let nextIndex = (masterIndex + 1) % totalSlides;
+// Initial positions
+elems.forEach(el => gsap.set([...el.children].slice(1), { yPercent: 110 }));
+gsap.set(cards, { opacity: 0 });
+gsap.set(cards[0], { opacity: 1 });
+document.documentElement.style.setProperty("--accent", tracks[0].accent);
 
-        // Slide up the incoming heading text from the bottom
-        gsap.to(h1s[nextIndex], {
-            top: '-=100%',
-            ease: "expo.inOut",
-            duration: 1
-        });
+function showSlide(next) {
+    const prev = index;
+    index = next;
+    const track = tracks[next];
+    document.documentElement.style.setProperty("--accent", track.accent);
+
+    // Headlines roll over, one line after another
+    elems.forEach((el, i) => {
+        const lines = el.children;
+        gsap.to(lines[prev], { yPercent: -110, skewY: -4, duration: 0.9, delay: i * 0.08, ease: "expo.inOut" });
+        gsap.fromTo(lines[next], { yPercent: 110, skewY: 6 },
+            { yPercent: 0, skewY: 0, duration: 0.9, delay: i * 0.08, ease: "expo.inOut" });
     });
 
-    // --- PART B: MUSIC PLAYER UPDATES (RIGHT SIDE) ---
-    const outgoingCard = cards[masterIndex];
+    // Album art wipes in from the right
+    gsap.set(cards, { zIndex: 1 });
+    gsap.set(cards[prev], { zIndex: 2 });
+    gsap.set(cards[next], { zIndex: 3, opacity: 1 });
+    gsap.fromTo(cards[next],
+        { clipPath: "inset(0% 0% 0% 100% round 16px)", scale: 1.15 },
+        { clipPath: "inset(0% 0% 0% 0% round 16px)", scale: 1, duration: 0.9, ease: "expo.inOut",
+          onComplete: () => { gsap.set(cards[prev], { opacity: 0 }); } });
 
-    // Calculate and advance the global track index pointer
-    let oldIndex = masterIndex;
-    masterIndex = (masterIndex + 1) % totalSlides;
-
-    const incomingCard = cards[masterIndex];
-    const data = trackData[masterIndex];
-
-    // Core Player Card Swapping Timelines
+    // Song details
     gsap.timeline()
-        // Outgoing card flies away to the left elegantly
-        .to(outgoingCard, {
-            opacity: 0,
-            x: -60,
-            rotation: -8,
-            scale: 0.9,
-            duration: 0.35,
-            ease: "power2.inOut",
-            onComplete: () => {
-                outgoingCard.classList.remove('active');
-                gsap.set(outgoingCard, { x: 0, y: 10, rotation: -2, scale: 0.95 });
-            }
+        .to(metaEls, { opacity: 0, y: -10, duration: 0.25, stagger: 0.04 })
+        .add(() => {
+            $(".track-title").textContent = track.title;
+            $(".artist-name").textContent = track.artist;
+            $("#total-time").textContent = format(track.length);
+            seconds = 0;
+            drawTime();
+            $("#like").setAttribute("aria-pressed", "false");
         })
-        // Metadata text fades down to update content parameters smoothly
-        .to(['.track-title', '.artist-name', '.time-stamp:first-child', '.time-stamp:last-child'], {
-            opacity: 0,
-            y: -5,
-            duration: 0.15,
-            stagger: 0.02,
-            onComplete: () => {
-                document.querySelector('.track-title').innerText = data.title;
-                document.querySelector('.artist-name').innerText = data.artist;
-                document.querySelector('.playback-timeline .time-stamp:first-child').innerText = data.time;
-                document.querySelector('.playback-timeline .time-stamp:last-child').innerText = data.duration;
+        .fromTo(metaEls, { y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, ease: "power3.out" });
+}
 
-                // Animate progress timeline fill percentage smoothly
-                gsap.to('.progress-bar-fill', { width: data.progress, duration: 0.4, ease: "power1.out" });
-            }
-        }, "<")
-        // Flash text blocks back up safely matching update states
-        .to(['.track-title', '.artist-name', '.time-stamp:first-child', '.time-stamp:last-child'], {
-            opacity: 1,
-            y: 0,
-            duration: 0.2,
-            stagger: 0.02
-        })
-        // Drop the new card down into active viewport deck spaces
-        .fromTo(incomingCard,
-            { opacity: 0, scale: 1.1, y: -15, rotation: 6 },
-            {
-                opacity: 1,
-                scale: 1,
-                y: 0,
-                rotation: 0,
-                duration: 0.4,
-                ease: "back.out(1.4)",
-                onStart: () => incomingCard.classList.add('active')
-            }, "-=0.2"
-        );
+// Follow the same event Shery uses, with the same 1s lock (durationOut)
+back.addEventListener("mousedown", e => {
+    if (e.button !== 0 || locked) return;
+    locked = true;
+    gsap.delayedCall(1, () => { locked = false; });
+    showSlide((index + 1) % tracks.length);
 });
+
+// Lets player buttons drive the Shery background too
+function nextTrack() {
+    const target = back.querySelector("canvas") || back;
+    target.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+}
+
+$("#next-track").addEventListener("click", nextTrack);
+$("#prev-track").addEventListener("click", () => { seconds = 0; drawTime(); });
+$("#play-trigger").addEventListener("click", () => setPlaying(!playing));
+$("#listen").addEventListener("click", () => setPlaying(!playing));
+$("#like").addEventListener("click", e => {
+    const liked = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", liked);
+    gsap.fromTo(e.currentTarget, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
+});
+$(".progress-bar-container").addEventListener("click", e => {
+    const box = e.currentTarget.getBoundingClientRect();
+    seconds = ((e.clientX - box.left) / box.width) * tracks[index].length;
+    drawTime();
+});
+
+// Visual playback (no audio files yet)
+setInterval(() => {
+    if (!playing) return;
+    seconds += 0.25;
+    if (seconds >= tracks[index].length) {
+        seconds = 0;
+        nextTrack();
+    }
+    drawTime();
+}, 250);
+
+drawTime();
