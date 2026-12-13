@@ -1,0 +1,89 @@
+/* Loaded after style.css, so these rules override it */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ff4d5e; }
+:root { --accent: #ff4d5e; transition: --accent 0.9s ease; }
+body { background: #000; font-family: "Manrope", sans-serif; }
+
+/* Headlines */
+#heroleft .elem { height: 7.6vw; }
+#heroleft .elem h1 {
+    top: 0;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 7.6vw;
+    line-height: 1;
+    text-shadow: 0 8px 40px rgba(0,0,0,0.45);
+}
+#heroleft .elem.artist h1 { color: var(--accent); }
+#heroleft button { background: var(--accent); }
+#heroleft button:hover { background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+
+/* Player shell */
+#heroright {
+    width: 26%;
+    min-width: 270px;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 20px;
+    border-radius: 28px;
+    background:
+        radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent),
+        rgba(10, 10, 14, 0.5);
+    backdrop-filter: blur(28px) saturate(1.4);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    border-color: rgba(255,255,255,0.12);
+}
+.player-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.7); }
+
+/* Equaliser */
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.eq i { width: 3px; height: 100%; background: var(--accent); border-radius: 2px; transform: scaleY(0.25); transform-origin: bottom; }
+.playing .eq i { animation: eq 0.8s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -0.5s !important; }
+.eq i:nth-child(3) { animation-delay: -0.2s !important; }
+.eq i:nth-child(4) { animation-delay: -0.7s !important; }
+@keyframes eq { to { transform: scaleY(1); } }
+
+/* Artwork and vinyl */
+#heroright .imagediv {
+    width: min(78%, 34vh);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 18px auto 18px 4%;
+}
+.album-card { border: none; border-radius: 16px; transform: none; box-shadow: 0 18px 35px rgba(0,0,0,0.5); }
+.album-card.active { transform: none; }
+.vinyl {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #000 0 3%, var(--accent) 3.5% 18%, transparent 18.5%),
+        repeating-radial-gradient(circle, #151515 0 2px, #222 3px 4px);
+    transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent, rgba(255,255,255,0.16), transparent 25% 50%, rgba(255,255,255,0.16), transparent 75%); }
+.playing .vinyl { translate: 27% 0; animation: spin 3s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Details, timeline, controls */
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.player-meta .track-title { font-size: 1.15rem; font-weight: 800; }
+#like[aria-pressed="true"] { color: var(--accent); }
+#like[aria-pressed="true"] svg { fill: currentColor; }
+.playback-timeline .progress-bar-fill,
+.progress-bar-container:hover .progress-bar-fill { background: var(--accent); }
+.playback-timeline .time-stamp { color: rgba(255,255,255,0.65); font-variant-numeric: tabular-nums; }
+#heroright .player-controls { justify-content: center; gap: 34px; }
+.master-play { width: 54px; height: 54px; padding: 14px; }
+.master-play:hover { background: var(--accent); color: #000; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 768px) {
+    #heroleft .elem { height: 12vw; }
+    #heroleft .elem h1 { font-size: 11vw; line-height: 12vw; }
+    #heroright { min-width: 0; }
+    #heroright .imagediv { width: 56%; height: auto; margin: 14px auto 14px 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .playing .vinyl, .playing .eq i { animation: none; }
+}
